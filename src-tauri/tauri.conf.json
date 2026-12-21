@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Spotafy",
+  "version": "2.0.0",
+  "identifier": "com.virgilezzz.spotafy",
+  "build": { "frontendDist": "../ui" },
+  "app": { "windows": [], "security": { "csp": null, "capabilities": [] } },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "category": "Music",
+    "shortDescription": "Lecteur de musique local",
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["French"], "displayLanguageSelector": false } }
+  }
+}

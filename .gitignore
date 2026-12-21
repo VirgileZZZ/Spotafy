@@ -1,0 +1,6 @@
+target/
+src-tauri/gen/
+node_modules/
+yt-cookies.txt
+youtube-cookies.txt
+*.log

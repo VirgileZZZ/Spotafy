@@ -1,0 +1,67 @@
+[package]
+name = "spotafy"
+version = "2.0.0"
+description = "Lecteur de musique local"
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "spotafy_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "Spotafy"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+bytes = "1"
+dirs = "6"
+ebur128 = "0.1"
+futures-util = "0.3"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+local-ip-address = "0.6"
+lofty = "0.26"
+mime_guess = "2"
+notify = "8"
+parking_lot = "0.12"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+rand = "0.9"
+regex = "1"
+# native-tls (Schannel) : utilise le magasin de certificats de Windows, donc
+# fonctionne aussi derrière un antivirus qui inspecte le HTTPS (Avast…).
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "json", "stream", "charset", "http2"] }
+rust-embed = { version = "8", features = ["interpolate-folder-path"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serenity = { version = "0.12", default-features = false, features = ["client", "gateway", "model", "cache", "voice", "native_tls_backend"] }
+songbird = { version = "0.6", default-features = false, features = ["driver", "gateway", "serenity", "native", "tungstenite"] }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+trash = "5"
+unicode-normalization = "0.1"
+walkdir = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 4
+lto = "thin"
+opt-level = 3
+strip = true
