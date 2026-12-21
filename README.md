@@ -38,7 +38,11 @@ Version 2 is a full rewrite of the original Node.js server. The old code is stil
 
 ## Install
 
-Build the installer (below), run `Spotafy_2.0.0_x64-setup.exe`, done. No administrator rights needed.
+Download **[Spotafy_2.0.0_x64-setup.exe](https://github.com/VirgileZZZ/Spotafy/releases/latest)** and run it. Windows 10 or 11, 64-bit. No administrator rights needed.
+
+The installer is not signed, so Windows may show a blue "Windows protected your PC" screen. Click **More info**, then **Run anyway**. If you would rather not, build it yourself (see below).
+
+The interface is in French.
 
 Coming from version 1? **Settings → Music → Previous version of Spotafy**, then pick the old folder. Songs are copied, and playlists, favourites and lyrics come along. Nothing is removed from the old folder.
 
